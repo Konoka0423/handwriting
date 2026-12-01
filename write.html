@@ -447,8 +447,13 @@ button.active {
 
 
 /* 現在開いているページ */
+.site-nav a:hover {
+  background: #c8c8c8;
+  color: var(--accent-soft);
+}
+
 .site-nav a.active {
-  background: #414141;
+  background: var(--accent);
   color: var(--accent-soft);
 }
 
@@ -557,7 +562,7 @@ body.auth-pending { visibility: hidden; }
     transform: none;
 }
 .account-menu button:hover { background: #f2f2f2; box-shadow: none; transform: none; }
-.account-menu button.logout { color: #a33; }
+.account-menu button.logout { color: #c75c5c; }
 @media (max-width: 760px) {
     .account-menu { left: 12px; }
     .site-title-text { font-size: clamp(1.05rem, 3.5vw, 1.5rem); }
@@ -651,6 +656,138 @@ body.auth-pending { visibility: hidden; }
     flex-shrink: 0;
 }
 
+/* 使い方ポップアップ */
+#tutorialDialog {
+    width: min(760px, 92vw);
+    max-height: 85vh;
+    padding: 0;
+    border: none;
+    border-radius: 12px;
+    background: #fff;
+    color: #333;
+    overflow: hidden;
+}
+
+#tutorialDialog::backdrop {
+    background: rgba(0, 0, 0, 0.45);
+}
+
+.tutorial-container {
+    display: flex;
+    flex-direction: column;
+    max-height: 85vh;
+}
+
+.tutorial-header {
+    padding: 20px 24px;
+    border-bottom: 1px solid #ddd;
+}
+
+.tutorial-header h2 {
+    margin: 0;
+    font-size: 22px;
+}
+
+.tutorial-body {
+    padding: 20px 24px;
+    overflow-y: auto;
+    min-height: 0;
+    overscroll-behavior: contain;
+}
+
+.tutorial-step {
+    margin: 24px 0;
+    padding-bottom: 24px;
+    border-bottom: 1px solid #ddd;
+}
+
+.tutorial-step h3 {
+    font-size: 18px;
+    margin-bottom: 12px;
+}
+
+.tutorial-step p {
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.tutorial-step img {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin-top: 12px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+}
+
+.tutorial-footer {
+    padding: 16px 24px;
+    border-top: 1px solid #ddd;
+    text-align: center;
+}
+
+.tutorial-footer p {
+    font-size: 12px;
+    color: #777;
+    margin: 0 0 12px;
+}
+
+#closeTutorialButton {
+    padding: 10px 40px;
+    border: none;
+    border-radius: 6px;
+    background: #444;
+    color: white;
+    cursor: pointer;
+}
+
+
+/* 新着カードの件数 */
+.new-card-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 5px;
+    box-sizing: border-box;
+    border-radius: 10px;
+    background: #c75c5c;
+    color: #fff;
+    font-size: 12px;
+    font-weight: bold;
+}
+.new-card-badge[hidden] { display: none; }
+
+/* コメントの新着通知 */
+.comment-notification-dot {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    flex: 0 0 10px;
+    border-radius: 50%;
+    background: #c75c5c;
+}
+.comment-notification-dot[hidden] { display: none; }
+
+/* 文字登録通知 */
+#glyphNoticeDialog {
+    width: min(420px, calc(100% - 32px));
+    box-sizing: border-box;
+    padding: 24px;
+    border: 0;
+    border-radius: 14px;
+    background: #fff;
+    color: #333;
+    text-align: center;
+}
+#glyphNoticeDialog::backdrop { background: rgba(0,0,0,.45); }
+#glyphNoticeDialog h2 { font-size: 20px; margin: 0 0 16px; }
+#glyphNoticeDialog p { line-height: 1.8; }
+#closeGlyphNoticeButton { background: #444; color: white; padding: 10px 40px; }
+#glyphNoticeStatus { color: #c75c5c; font-size: 13px; }
+
 </style>
 
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -676,6 +813,8 @@ body.auth-pending { visibility: hidden; }
         <a href="keybord.html">
             <span class="nav-icon">▤</span>
             <span>みんなのメッセージ</span>
+            <span id="newCardBadge" class="new-card-badge" role="status" aria-label="新着カード件数" hidden>0</span>
+            <span id="newCommentDot" class="comment-notification-dot" role="img" aria-label="新着コメントあり" hidden></span>
         </a>
     </nav>
 
@@ -687,6 +826,8 @@ body.auth-pending { visibility: hidden; }
             <div class="account-group-empty">読み込み中...</div>
         </div>
     </div>
+    <button type="button" id="showTutorialButton">使い方を確認</button>
+    <button type="button" id="showInviteCodeButton">招待コードを確認</button>
     <button type="button" id="createGroupMenuButton">＋ グループを作成</button>
     <button type="button" id="joinGroupMenuButton">↗ グループに参加</button>
     <button type="button" id="logoutMenuButton" class="logout">ログアウト</button>
@@ -712,7 +853,7 @@ body.auth-pending { visibility: hidden; }
     <div class="controls">
         <button id="pen" class="active">ペン</button>
         <button id="eraser">消しゴム</button>
-        <button id="clear" class="destructive">消去</button>
+        <button id="clear" class="destructive">全消去</button>
         <button type="button" id="toggleKeyboard">キーボードを表示</button>
     </div>
 
@@ -723,7 +864,7 @@ body.auth-pending { visibility: hidden; }
         </div>
 
         <div class="save-button-area">
-            <button id="apply">カードを保存</button>
+            <button id="apply">カードを送る</button>
         </div>
     </div>
 
@@ -1564,7 +1705,42 @@ var keyboardPanel = document.getElementById("keyboardPanel");
 var keyboardGrid = document.getElementById("keyboardGrid");
 var kanaKeys = ["あ","い","う","え","お","か","き","く","け","こ","さ","し","す","せ","そ","た","ち","つ","て","と","な","に","ぬ","ね","の","は","ひ","ふ","へ","ほ","ま","み","む","め","も","や","ゆ","よ","ら","り","る","れ","ろ","わ","を","ん","が","ぎ","ぐ","げ","ご","ざ","じ","ず","ぜ","ぞ","だ","ぢ","づ","で","ど","ば","び","ぶ","べ","ぼ","ぱ","ぴ","ぷ","ぺ","ぽ"];
 var registeredGlyphs = {};
-try { registeredGlyphs = JSON.parse(localStorage.getItem("handwritingKeyboardGlyphs_v1") || "{}"); } catch (error) { registeredGlyphs = {}; }
+
+// ログイン中のユーザー専用の手書き文字を取得（グループには依存しない）
+async function loadRegisteredGlyphs() {
+    const userId = window.currentUserId;
+    registeredGlyphs = {};
+    renderHandwritingKeyboard();
+    if (!userId) return;
+    try {
+        const client = window.supabaseClient;
+        const {data, error} = await client.from("keyboard_glyphs")
+            .select("*").eq("user_id", userId)
+            .order("created_at", {ascending: true}).order("id", {ascending: true});
+        if (error) throw error;
+        const entries = await Promise.all((data || []).map(async row => {
+            const {data: blob, error} = await client.storage.from("glyphs").download(row.image_path);
+            if (error) throw error;
+            const dataUrl = await new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = () => resolve(reader.result);
+                reader.onerror = reject;
+                reader.readAsDataURL(blob);
+            });
+            return {id: row.id, kana: row.kana, dataUrl, savedAt: Date.parse(row.created_at),
+                sourceCardId: row.source_card_id, sourceAuthorId: row.source_author_id,
+                sourceAuthorNickname: row.source_author_nickname};
+        }));
+        if (window.currentUserId !== userId) return;
+        for (const glyph of entries) {
+            (registeredGlyphs[glyph.kana] ||= []).push(glyph);
+        }
+        renderHandwritingKeyboard();
+    } catch (error) {
+        console.error("文字読み込みエラー:", error);
+        alert("登録文字を読み込めませんでした。ページを再読み込みしてください。\n" + error.message);
+    }
+}
 
 function renderHandwritingKeyboard() {
     keyboardGrid.innerHTML = "";
@@ -1735,6 +1911,107 @@ redrawOverlay();
         closeMenu();
     }
 
+        // 使い方ポップアップ
+    function showTutorial() {
+        const dialog = document.getElementById("tutorialDialog");
+
+        if (!dialog.open) {
+            dialog.showModal();
+        }
+
+        dialog.querySelector(".tutorial-body").scrollTop = 0;
+    }
+
+    function initializeTutorial() {
+        const dialog = document.getElementById("tutorialDialog");
+        const showButton = document.getElementById("showTutorialButton");
+        const closeButton = document.getElementById("closeTutorialButton");
+
+        const tutorialKey =
+            "tutorialSeen_" + window.currentUserId;
+
+        // メニューから再表示
+        showButton.addEventListener("click", function () {
+            closeMenu();
+            showTutorial();
+        });
+
+        // 閉じるボタン
+        closeButton.addEventListener("click", function () {
+            dialog.close();
+        });
+
+        // 閉じたら確認済みとして記録
+        dialog.addEventListener("close", function () {
+            localStorage.setItem(tutorialKey, "true");
+        });
+
+        // 初回ログイン時のみ自動表示
+        if (localStorage.getItem(tutorialKey) !== "true") {
+            showTutorial();
+        }
+    }
+
+        // 選択中のグループの招待コードを再確認
+    const showInviteCodeButton = document.getElementById("showInviteCodeButton");
+
+    showInviteCodeButton.addEventListener("click", async function () {
+        closeMenu();
+
+        const groupId = window.currentGroupId;
+
+        if (!groupId) {
+            showFeatureNotice("グループを作成するか、グループに参加してください。");
+            return;
+        }
+
+        showInviteCodeButton.disabled = true;
+
+        try {
+            const { data, error } = await supabaseClient.from("groups")
+                .select("name, invite_code")
+                .eq("id", groupId)
+                .single();
+
+            if (error) throw error;
+
+            if (groupId !== window.currentGroupId) return;
+
+            if (!data.invite_code) {
+                throw new Error("招待コードがありません。");
+            }
+
+            showGroupNotice(data.name + "の招待コード", `
+                <p>このコードを共有すると、他の人をグループに招待できます。</p>
+                <div class="group-notice-code"></div>
+                <div class="group-notice-actions">
+                    <button type="button" id="copyInviteCode">コピー</button>
+                </div>
+                <p id="inviteCopyStatus" role="status"></p>
+            `);
+
+            const code = String(data.invite_code);
+
+            groupNoticeBody.querySelector(".group-notice-code").textContent = code;
+
+            groupNoticeBody.querySelector("#copyInviteCode").addEventListener("click", async function () {
+                const feedback = groupNoticeBody.querySelector("#inviteCopyStatus");
+
+                try {
+                    await navigator.clipboard.writeText(code);
+                    feedback.textContent = "コピーしました！";
+                } catch (error) {
+                    feedback.textContent = "自動コピーできませんでした。コードを選択してコピーしてください。";
+                }
+            });
+
+        } catch (error) {
+            console.error("招待コード取得エラー:", error);
+            showFeatureNotice("招待コードを取得できませんでした。もう一度お試しください。");
+        } finally {
+            showInviteCodeButton.disabled = false;
+        }
+    });
 
     // ==============================
     // ログインユーザーの確認
@@ -2012,6 +2289,7 @@ joinGroupButton.addEventListener("click", async function () {
 
     // グループ一覧を表示する
     function renderGroupList() {
+        updateNewCardBadge();
 
         accountGroupList.replaceChildren();
 
@@ -2133,8 +2411,128 @@ joinGroupButton.addEventListener("click", async function () {
             empty.textContent = "グループを取得できませんでした";
 
             accountGroupList.replaceChildren(empty);
+            updateNewCardBadge();
 
         }
+    }
+
+    // 新着カードの通知件数を取得
+    let notificationLoadVersion = 0;
+    async function updateNewCardBadge() {
+        const version = ++notificationLoadVersion;
+        const badge = document.getElementById("newCardBadge");
+        const userId = window.currentUserId;
+        const groupId = window.currentGroupId;
+        badge.hidden = true;
+        const commentDot = document.getElementById("newCommentDot");
+        commentDot.hidden = true;
+        if (!userId || !groupId) return;
+        try {
+            const { count, error } = await supabaseClient
+                .from("notifications")
+                .select("id", { count: "exact", head: true })
+                .eq("recipient_id", userId)
+                .eq("group_id", groupId)
+                .eq("type", "new_card")
+                .eq("is_read", false);
+            if (error) throw error;
+            if (version !== notificationLoadVersion ||
+                groupId !== window.currentGroupId ||
+                userId !== window.currentUserId) return;
+            badge.textContent = count > 99 ? "99+" : String(count || 0);
+            badge.hidden = !count;
+            const { data: comments, error: commentError } = await supabaseClient
+                .from("notifications")
+                .select("card_id")
+                .eq("recipient_id", userId)
+                .eq("group_id", groupId)
+                .eq("type", "new_message")
+                .eq("is_read", false);
+            if (commentError) throw commentError;
+            if (version !== notificationLoadVersion || groupId !== window.currentGroupId || userId !== window.currentUserId) return;
+            commentDot.hidden = !comments.length;
+
+        } catch (error) {
+            console.error("新着件数取得エラー:", error);
+        }
+    }
+    window.updateNewCardBadge = updateNewCardBadge;
+    window.addEventListener("pageshow", function (event) {
+        if (event.persisted) updateNewCardBadge();
+    });
+
+    // 未読の文字登録通知（グループを問わず取得）
+    function initializeGlyphNotice() {
+        const dialog = document.getElementById("glyphNoticeDialog");
+        const tutorial = document.getElementById("tutorialDialog");
+        const button = document.getElementById("closeGlyphNoticeButton");
+        const status = document.getElementById("glyphNoticeStatus");
+        let pendingIds = [];
+        let loading = false;
+        const userId = window.currentUserId;
+
+        function showPendingNotice() {
+            if (pendingIds.length && !tutorial.open && !dialog.open &&
+                window.currentUserId === userId) {
+                status.hidden = true;
+                dialog.showModal();
+            }
+        }
+
+        async function checkGlyphNotice() {
+            if (loading || dialog.open || window.currentUserId !== userId) return;
+            loading = true;
+            try {
+                const { data, error } = await supabaseClient
+                    .from("notifications")
+                    .select("id")
+                    .eq("recipient_id", userId)
+                    .eq("type", "glyph_registered")
+                    .eq("is_read", false)
+                    .order("created_at", { ascending: true })
+                    .limit(1000);
+                if (error) throw error;
+                pendingIds = (data || []).map(row => row.id);
+                showPendingNotice();
+            } catch (error) {
+                console.error("文字登録通知取得エラー:", error);
+            } finally {
+                loading = false;
+            }
+        }
+
+        tutorial.addEventListener("close", showPendingNotice);
+        dialog.addEventListener("cancel", event => event.preventDefault());
+        button.addEventListener("click", async function () {
+            if (button.disabled) return;
+            button.disabled = true;
+            status.hidden = true;
+            try {
+                // 表示対象の通知だけ既読にする。新しく届いた通知は残す。
+                for (let i = 0; i < pendingIds.length; i += 100) {
+                    const { error } = await supabaseClient
+                        .from("notifications")
+                        .update({ is_read: true })
+                        .eq("recipient_id", userId)
+                        .eq("type", "glyph_registered")
+                        .eq("is_read", false)
+                        .in("id", pendingIds.slice(i, i + 100));
+                    if (error) throw error;
+                }
+                pendingIds = [];
+                dialog.close();
+            } catch (error) {
+                console.error("文字登録通知既読エラー:", error);
+                status.textContent = "既読にできませんでした。もう一度お試しください。";
+                status.hidden = false;
+            } finally {
+                button.disabled = false;
+            }
+        });
+        window.addEventListener("pageshow", function (event) {
+            if (event.persisted) checkGlyphNotice();
+        });
+        checkGlyphNotice();
     }
 
     async function initializeAuth() {
@@ -2166,8 +2564,11 @@ joinGroupButton.addEventListener("click", async function () {
                 nickname + " さんでログイン中";
 
             console.log("ログインユーザーID:", user.id);
+            await loadRegisteredGlyphs();
             await loadMyGroups();
+            initializeTutorial();
             document.body.classList.remove("auth-pending");
+            initializeGlyphNotice();
 
         } catch (error) {
 
@@ -2186,6 +2587,113 @@ joinGroupButton.addEventListener("click", async function () {
 })();
 </script>
 
+<!-- 使い方ポップアップ -->
+<dialog id="tutorialDialog" aria-labelledby="tutorialTitle">
+    <div class="tutorial-container">
+
+        <div class="tutorial-header">
+            <h2 id="tutorialTitle">サイトの使い方</h2>
+        </div>
+
+        <div class="tutorial-body">
+
+            <p>
+                手書きのメッセージや文字を交換してみましょう。
+            </p>
+
+            <section class="tutorial-step">
+                <h3>1. グループに参加する</h3>
+                <p>
+                    サイトタイトルを押すとメニューが表示されます。
+                    グループを作成するか、共有された招待コードを入力して
+                    グループに参加しましょう。
+                </p>
+                <img src="images/tutorial/group.png"
+                     alt="グループへの参加方法">
+            </section>
+
+            <section class="tutorial-step">
+                <h3>2. メッセージを書く</h3>
+                <p>
+                    自由に文字を書いてみましょう。
+                    キーボードに登録できる文字はひらがなのみなので、
+                    メッセージはなるべくひらがなで書いてみましょう。
+                    書き終わったら「カードを送る」を押します。
+                </p>
+                <img src="images/tutorial/write.png"
+                     alt="メッセージカードの作成方法">
+            </section>
+
+            <section class="tutorial-step">
+                <h3>3. みんなのメッセージを見る</h3>
+                <p>
+                    「みんなのメッセージ」では、
+                    同じグループの人が書いたカードを見ることができます。
+                    気になるカードを選択してみましょう。
+                </p>
+                <img src="images/tutorial/cards.png"
+                     alt="みんなのメッセージの閲覧方法">
+            </section>
+
+            <section class="tutorial-step">
+                <h3>4. 感じたことを伝える</h3>
+                <p>
+                    カードの内容や、書かれている文字の形、
+                    書き方、雰囲気などについて感じたことを、
+                    手書きで伝えてみましょう。
+                </p>
+                <img src="images/tutorial/message.png"
+                     alt="手書きで感想を伝える方法">
+            </section>
+
+            <section class="tutorial-step">
+                <h3>5. 気になる文字を集める</h3>
+                <p>
+                    カードの中から気になった文字を範囲選択し、
+                    自分専用のキーボードに登録しましょう。
+                </p>
+                <img src="images/tutorial/register_1.png"
+                     alt="文字の切り出しと登録方法">
+                <img src="images/tutorial/register_2.png"
+                     alt="文字の切り出しと登録方法2">
+            </section>
+
+            <section class="tutorial-step">
+                <h3>6. 集めた文字を使う</h3>
+                <p>
+                    キーボードに登録した文字と自分の手書き文字を
+                    自由に組み合わせて、
+                    新しいメッセージカードを作ってみましょう。
+                </p>
+                <img src="images/tutorial/keyboard_1.png"
+                     alt="登録した文字の使用方法">
+                <img src="images/tutorial/keyboard_2.png"
+                        alt="登録した文字の使用方法2">
+            </section>
+
+        </div>
+
+        <div class="tutorial-footer">
+            <p>
+                使い方はサイトタイトルのメニューから
+                いつでも確認できます。
+            </p>
+            <button type="button" id="closeTutorialButton">
+                閉じる
+            </button>
+        </div>
+
+    </div>
+</dialog>
+
+
+<!-- 文字登録通知ポップアップ -->
+<dialog id="glyphNoticeDialog" aria-labelledby="glyphNoticeTitle">
+    <h2 id="glyphNoticeTitle">あなたの文字が登録されました！</h2>
+    <p>あなたのカードに書かれた文字が、他のユーザーのキーボードに登録されました。</p>
+    <p id="glyphNoticeStatus" role="status" hidden></p>
+    <button type="button" id="closeGlyphNoticeButton">閉じる</button>
+</dialog>
 
 </body>
 

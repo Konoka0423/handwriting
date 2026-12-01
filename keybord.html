@@ -363,7 +363,7 @@ button.active {
     gap: 2px;
     border: 1px solid #ccc;
     border-radius: 3px;
-    background: #e5e5e5;
+    background: #ffffff;
     color: #222;
 }
 
@@ -479,8 +479,13 @@ button.active {
     transition: background 0.15s ease, color 0.15s ease;
 }
 
+.site-nav a:hover {
+  background: #c8c8c8;
+  color: var(--accent-soft);
+}
+
 .site-nav a.active {
-    background: #414141;
+    background: var(--accent);
     color: var(--accent-soft);
 }
 
@@ -617,7 +622,7 @@ body.auth-pending { visibility: hidden; }
     transform: none;
 }
 .account-menu button:hover { background: #f2f2f2; box-shadow: none; transform: none; }
-.account-menu button.logout { color: #a33; }
+.account-menu button.logout { color: #c75c5c; }
 @media (max-width: 760px) {
     .account-menu { left: 12px; }
     .site-title-text { font-size: clamp(1.05rem, 3.5vw, 1.5rem); }
@@ -711,6 +716,209 @@ body.auth-pending { visibility: hidden; }
     flex-shrink: 0;
 }
 
+#otherMessageCanvas { 
+    position:absolute; 
+    inset:0; width:100%; 
+    height:100%; 
+    pointer-events:none; 
+    z-index:2; }
+
+/* 使い方ポップアップ */
+#tutorialDialog {
+    width: min(760px, 92vw);
+    max-height: 85vh;
+    padding: 0;
+    border: none;
+    border-radius: 12px;
+    background: #fff;
+    color: #333;
+    overflow: hidden;
+}
+
+#tutorialDialog::backdrop {
+    background: rgba(0, 0, 0, 0.45);
+}
+
+.tutorial-container {
+    display: flex;
+    flex-direction: column;
+    max-height: 85vh;
+}
+
+.tutorial-header {
+    padding: 20px 24px;
+    border-bottom: 1px solid #ddd;
+}
+
+.tutorial-header h2 {
+    margin: 0;
+    font-size: 22px;
+}
+
+.tutorial-body {
+    padding: 20px 24px;
+    overflow-y: auto;
+    min-height: 0;
+    overscroll-behavior: contain;
+}
+
+.tutorial-step {
+    margin: 24px 0;
+    padding-bottom: 24px;
+    border-bottom: 1px solid #ddd;
+}
+
+.tutorial-step h3 {
+    font-size: 18px;
+    margin-bottom: 12px;
+}
+
+.tutorial-step p {
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.tutorial-step img {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin-top: 12px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+}
+
+.tutorial-footer {
+    padding: 16px 24px;
+    border-top: 1px solid #ddd;
+    text-align: center;
+}
+
+.tutorial-footer p {
+    font-size: 12px;
+    color: #777;
+    margin: 0 0 12px;
+}
+
+#closeTutorialButton {
+    padding: 10px 40px;
+    border: none;
+    border-radius: 6px;
+    background: #444;
+    color: white;
+    cursor: pointer;
+}
+
+
+/* 新着カードの件数 */
+.new-card-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 5px;
+    box-sizing: border-box;
+    border-radius: 10px;
+    background: #c75c5c;
+    color: #fff;
+    font-size: 12px;
+    font-weight: bold;
+}
+.new-card-badge[hidden] { display: none; }
+
+/* コメントの新着通知 */
+.comment-notification-dot {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    flex: 0 0 10px;
+    border-radius: 50%;
+    background: #c75c5c;
+}
+.comment-notification-dot[hidden] { display: none; }
+
+/* 文字登録通知 */
+#glyphNoticeDialog {
+    width: min(420px, calc(100% - 32px));
+    box-sizing: border-box;
+    padding: 24px;
+    border: 0;
+    border-radius: 14px;
+    background: #fff;
+    color: #333;
+    text-align: center;
+}
+#glyphNoticeDialog::backdrop { 
+    background: rgba(0,0,0,.45); 
+}
+
+#glyphNoticeDialog h2 { 
+    font-size: 20px; margin: 0 0 16px; 
+}
+
+#glyphNoticeDialog p { 
+    line-height: 1.8; 
+}
+
+#closeGlyphNoticeButton { 
+    background: #444; 
+    color: white; 
+    padding: 10px 40px; 
+}
+
+#glyphNoticeStatus { color: #c75c5c; 
+    font-size: 13px; 
+}
+
+#messageLineTools[hidden] { 
+    display: none; 
+}
+
+/* 登録ポップアップ内のキーボード */
+.register-box {
+    box-sizing: border-box;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+/* キーボード表示時にポップアップを広げる */
+.register-box.keyboard-expanded {
+    width: min(900px, 100%);
+}
+
+/* 登録ポップアップの閉じるボタン */
+.register-box { position: relative; }
+#registerTitle { padding-right: 40px; }
+#cancelRegister {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 26px;
+    border-radius: 50%;
+}
+#registerKeyboard[hidden] { display: none; }
+#registerDialog .keyboard-grid { grid-template-columns: repeat(17, minmax(0, 1fr)); }
+
+/* ポップアップ内のキーボード */
+#registerDialog #keyboardPanel {
+    margin: 16px 0 0;
+}
+
+/* 登録する文字の選択 */
+#registerDialog .keyboard-key { cursor: pointer; }
+#registerDialog .keyboard-key:hover:not(:disabled) { background: #d6d6d6; }
+
+#registerDialog .keyboard-key.registered {
+    opacity: 1;
+    background: #fff;
+}
 </style>
 
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -735,6 +943,8 @@ body.auth-pending { visibility: hidden; }
         <a href="keybord.html" class="active">
             <span class="nav-icon">▤</span>
             <span>みんなのメッセージ</span>
+            <span id="newCardBadge" class="new-card-badge" role="status" aria-label="新着カード件数" hidden>0</span>
+            <span id="newCommentDot" class="comment-notification-dot" role="img" aria-label="新着コメントあり" hidden></span>
         </a>
     </nav>
 
@@ -746,6 +956,8 @@ body.auth-pending { visibility: hidden; }
             <div class="account-group-empty">読み込み中...</div>
         </div>
     </div>
+    <button type="button" id="showTutorialButton">使い方を確認</button>
+    <button type="button" id="showInviteCodeButton">招待コードを確認</button>
     <button type="button" id="createGroupMenuButton">＋ グループを作成</button>
     <button type="button" id="joinGroupMenuButton">↗ グループに参加</button>
     <button type="button" id="logoutMenuButton" class="logout">ログアウト</button>
@@ -781,9 +993,12 @@ body.auth-pending { visibility: hidden; }
                     <button type="button" id="previewErase">線を消す</button>
                     <button type="button" id="previewAdd">線を追加</button>
                 </div>
-                <button type="button" id="registerKeyboard">キーボードに登録</button>
-                <button type="button" id="toggleKeyboard">キーボードを表示</button>
-                <button type="button" id="toggleMessage" disabled>メッセージを書く</button>
+                <button type="button" id="registerKeyboard" hidden>キーボードに登録</button>
+                <button type="button" id="toggleMessage" disabled>コメントを書く</button>
+                <div id="messageLineTools" class="preview-line-tools" hidden>
+                    <button type="button" id="messagePen" aria-pressed="true">ペン</button>
+                    <button type="button" id="messageEraser" aria-pressed="false">消しゴム</button>
+                </div>
             </div>
 
             <!-- キャンバス部分 -->
@@ -795,12 +1010,13 @@ body.auth-pending { visibility: hidden; }
                     <canvas id="previewOutlineCanvas" width="900" height="540"></canvas>
                 </div>
 
+                <canvas id="otherMessageCanvas" width="1100" height="700"></canvas>
                 <canvas id="messageCanvas" width="1100" height="700"></canvas>
 
                 <!-- 右上の操作ボタン -->
                 <div class="preview-corner-buttons">
                     <button type="button" id="toggleMessageVisibility">
-                        メッセージを非表示
+                        コメントを非表示
                     </button>
 
                     <button type="button" id="previewClear"
@@ -814,19 +1030,14 @@ body.auth-pending { visibility: hidden; }
     </section>
 
 
-    <section id="keyboardPanel" aria-label="手書き文字キーボード">
-        <div id="keyboardGrid" class="keyboard-grid"></div>
-    </section>
-
     <div id="registerDialog" role="dialog" aria-modal="true" aria-labelledby="registerTitle">
-        <div class="register-box">
+        <div class="register-box keyboard-expanded">
+            <button type="button" id="cancelRegister" aria-label="閉じる">×</button>
             <h2 id="registerTitle">登録する文字を選択</h2>
-            <p>選択した文字を、どのひらがなとして登録するか選んでください。</p>
-            <select id="registerKana" aria-label="登録するひらがな"></select>
-            <div class="register-actions">
-                <button type="button" id="cancelRegister">キャンセル</button>
-                <button type="button" id="confirmRegister">登録する</button>
-            </div>
+            <p>登録したいひらがなを押してください。</p>
+            <section id="keyboardPanel" class="visible" aria-label="手書き文字キーボード">
+                <div id="keyboardGrid" class="keyboard-grid"></div>
+            </section>
         </div>
     </div>
 
@@ -848,7 +1059,6 @@ body.auth-pending { visibility: hidden; }
 
 <script>
 var SAVED_CARD_STORAGE_KEY = "sharedSavedCards_v1";
-var GLYPH_STORAGE_KEY = "handwritingKeyboardGlyphs_v1";
 
 var status = document.getElementById("status");
 var snapshotList = document.getElementById("snapshotList");
@@ -864,8 +1074,49 @@ var previewOutlineCtx = previewOutlineCanvas.getContext("2d");
 
 var messageCanvas = document.getElementById("messageCanvas");
 var messageCtx = messageCanvas.getContext("2d");
+var otherMessageCanvas = document.getElementById("otherMessageCanvas");
+var otherMessageCtx = otherMessageCanvas.getContext("2d");
+var messageDirty = false;
+var messageReady = false;
+var messageLoadVersion = 0;
+var messageSaving = false;
 
 var toggleMessageButton = document.getElementById("toggleMessage");
+var messageLineTools = document.getElementById("messageLineTools");
+var messagePenButton = document.getElementById("messagePen");
+var messageEraserButton = document.getElementById("messageEraser");
+var messageTool = "pen";
+var messagePointerId = null;
+var messageLastPoint = null;
+
+function stopMessageStroke() {
+    messageDrawing = false;
+    if (messagePointerId !== null && messageCanvas.hasPointerCapture(messagePointerId)) {
+        messageCanvas.releasePointerCapture(messagePointerId);
+    }
+    messagePointerId = null;
+    messageLastPoint = null;
+}
+
+function setMessageTool(tool) {
+    stopMessageStroke();
+    messageTool = tool;
+    messagePenButton.classList.toggle("active", tool === "pen");
+    messageEraserButton.classList.toggle("active", tool === "eraser");
+    messagePenButton.setAttribute("aria-pressed", String(tool === "pen"));
+    messageEraserButton.setAttribute("aria-pressed", String(tool === "eraser"));
+}
+
+messagePenButton.addEventListener("click", function () {
+    if (!messageMode || messageSaving) return;
+    setMessageTool("pen");
+    setStatus("コメントを書けます。");
+});
+messageEraserButton.addEventListener("click", function () {
+    if (!messageMode || messageSaving) return;
+    setMessageTool("eraser");
+    setStatus("自分のコメントを消せます。");
+});
 // モード切り替えボタンの青色表示を管理
 function setPreviewActiveButton(activeButton) {
     [previewSelectButton, previewEraseButton, previewAddButton, toggleMessageButton].forEach(function (button) {
@@ -886,14 +1137,11 @@ var previewAddButton = document.getElementById("previewAdd");
 var previewLineTools = document.getElementById("previewLineTools");
 var previewClearButton = document.getElementById("previewClear");
 var registerKeyboardButton = document.getElementById("registerKeyboard");
-var toggleKeyboardButton = document.getElementById("toggleKeyboard");
 
 var keyboardPanel = document.getElementById("keyboardPanel");
 var keyboardGrid = document.getElementById("keyboardGrid");
 
 var registerDialog = document.getElementById("registerDialog");
-var registerKana = document.getElementById("registerKana");
-var confirmRegisterButton = document.getElementById("confirmRegister");
 var cancelRegisterButton = document.getElementById("cancelRegister");
 
 var snapshots = [];
@@ -932,6 +1180,7 @@ var kanaKeys = [
 
 var registeredGlyphs = {};
 var registerTargetLayer = null;
+var glyphSaving = false;
 
 
 // ------------------------------
@@ -974,9 +1223,11 @@ let cardLoadVersion = 0;
 // Supabaseから選択中のグループのカードを取得
 async function loadSnapshotsFromSupabase() {
 
+    if (!(await finishMessageMode())) return;
     const loadVersion = ++cardLoadVersion;
     const groupId = window.currentGroupId;
 
+    unreadCommentCards.clear();
     // 前のグループのカード・プレビューを消す
     resetPreview();
     snapshots = [];
@@ -1070,6 +1321,28 @@ async function loadSnapshotsFromSupabase() {
             "」のカードを表示しています。"
         );
 
+        // 一覧に表示できたカードの通知だけを既読にする
+        try {
+            const cardIds = loadedSnapshots.map(snapshot => snapshot.id);
+            const userId = window.currentUserId;
+            for (let i = 0; userId && i < cardIds.length; i += 100) {
+                if (loadVersion !== cardLoadVersion || groupId !== window.currentGroupId) break;
+                const { error: readError } = await window.supabaseClient
+                    .from("notifications")
+                    .update({ is_read: true })
+                    .eq("recipient_id", userId)
+                    .eq("group_id", groupId)
+                    .eq("type", "new_card")
+                    .eq("is_read", false)
+                    .in("card_id", cardIds.slice(i, i + 100));
+                if (readError) throw readError;
+            }
+        } catch (error) {
+            console.error("通知の既読処理エラー:", error);
+        }
+        if (window.updateNewCardBadge) window.updateNewCardBadge();
+
+
     } catch (error) {
 
         if (loadVersion !== cardLoadVersion) {
@@ -1094,6 +1367,12 @@ function updateSnapshotEmptyState() {
         snapshots.length === 0 ? "grid" : "none";
 }
 
+var unreadCommentCards = new Set();
+function refreshCommentDots() {
+    document.querySelectorAll(".snapshot-comment-dot").forEach(dot => {
+        dot.hidden = !unreadCommentCards.has(dot.dataset.cardId);
+    });
+}
 function renderSnapshotList() {
     snapshotList.innerHTML = "";
 
@@ -1119,6 +1398,13 @@ function renderSnapshotList() {
         title.textContent = nickname + "からのメッセージ";
 
         meta.appendChild(title);
+        var dot = document.createElement("span");
+        dot.className = "comment-notification-dot snapshot-comment-dot";
+        dot.dataset.cardId = snapshot.id;
+        dot.setAttribute("role", "img");
+        dot.setAttribute("aria-label", "新着コメントあり");
+        dot.hidden = !unreadCommentCards.has(snapshot.id);
+        meta.appendChild(dot);
 
         var preview = document.createElement("div");
         preview.className = "snapshot-preview";
@@ -1278,12 +1564,13 @@ function redrawPreviewOverlay() {
         }
     }
 }
-function showSnapshotPreview(snapshot) {
+async function showSnapshotPreview(snapshot) {
+    if (messageSaving) return;
+    if (!(await finishMessageMode())) return;
+    resetPreview();
 
     // 前のカードのメッセージ入力を終了して保存
-    if (currentSnapshot && currentSnapshot !== snapshot) {
-        finishMessageMode();
-    }
+
 
     // 表示するカードを切り替える
     currentSnapshot = snapshot;
@@ -1293,6 +1580,7 @@ function showSnapshotPreview(snapshot) {
     var image = new Image();
 
     image.onload = function () {
+        if (currentSnapshot !== snapshot) return;
         previewImage = image;
 
        // 外側のキャンバスを透明にする
@@ -1353,7 +1641,7 @@ function showSnapshotPreview(snapshot) {
         previewSelectionCanvas.style.pointerEvents = "none";
 
         // メッセージを書くボタンの表示を戻す
-        toggleMessageButton.textContent = "メッセージを書く";
+        toggleMessageButton.textContent = "コメントを書く";
 
         // 選択したカードのメッセージを復元
         restoreMessage(snapshot);
@@ -1367,6 +1655,11 @@ function showSnapshotPreview(snapshot) {
 }
 
 function resetPreview() {
+    ++messageLoadVersion;
+    messageReady = false;
+    messageDirty = false;
+    toggleMessageButton.disabled = true;
+    otherMessageCtx.clearRect(0, 0, 1100, 700);
     previewCtx.clearRect(0, 0, previewCanvas.width, previewCanvas.height);
     previewCtx.fillStyle = "#ffffff";
     previewCtx.fillRect(0, 0, previewCanvas.width, previewCanvas.height);
@@ -1390,6 +1683,7 @@ function resetPreview() {
     previewSelectionStart = null;
     previewMode = "idle";
     if (previewLineTools) previewLineTools.style.display = "none";
+    registerKeyboardButton.hidden = true;
     previewErasing = false;
     previewEraseLastPoint = null;
     setPreviewActiveButton(null);
@@ -1406,11 +1700,16 @@ messageCtx.clearRect(
 );
 
 messageMode = false;
-messageDrawing = false;
+messageLineTools.hidden = true;
+setMessageTool("pen");
 messageHasContent = false;
+messageVisible = true;
+messageCanvas.style.display = "block";
+otherMessageCanvas.style.display = "block";
+toggleMessageVisibilityButton.textContent = "コメントを非表示";
 messageCanvas.style.pointerEvents = "none";
 
-toggleMessageButton.textContent = "メッセージを書く";
+toggleMessageButton.textContent = "コメントを書く";
 
 // 現在のカードを解除
 currentSnapshot = null;
@@ -1973,8 +2272,8 @@ previewSelectionCanvas.addEventListener("pointercancel", function (event) {
 });
 
 // 範囲選択ボタン
-previewSelectButton.addEventListener("click", function () {
-    finishMessageMode();
+previewSelectButton.addEventListener("click", async function () {
+    if (!(await finishMessageMode())) return;
     if (!previewImage) {
         setStatus("先に保存カードを選んでください。");
         return;
@@ -1985,6 +2284,7 @@ previewSelectButton.addEventListener("click", function () {
 
     previewMode = "select";
     previewLineTools.style.display = "flex";
+    registerKeyboardButton.hidden = false;
     previewErasing = false;
     previewEraseLastPoint = null;
     previewSelectionCanvas.style.pointerEvents = "auto";
@@ -1992,7 +2292,7 @@ previewSelectButton.addEventListener("click", function () {
     messageCanvas.style.pointerEvents = "none";
     setPreviewActiveButton(previewSelectButton);
 
-    toggleMessageButton.textContent = "メッセージを書く";
+    toggleMessageButton.textContent = "コメントを書く";
 
     redrawPreviewOverlay();
 
@@ -2000,8 +2300,8 @@ previewSelectButton.addEventListener("click", function () {
 });
 
 // 選択範囲内の線を消すモード
-function activatePreviewPaintMode(mode, activeButton) {
-    finishMessageMode();
+async function activatePreviewPaintMode(mode, activeButton) {
+    if (!(await finishMessageMode())) return;
     if (previewSelectedLayerIndex < 0 || !previewLayers[previewSelectedLayerIndex]) {
         setStatus("先に範囲選択をして、切り出してください。");
         return;
@@ -2032,8 +2332,8 @@ previewAddButton.addEventListener("click", function () {
 
 
 // プレビューを閉じる
-previewClearButton.addEventListener("click", function () {
-    finishMessageMode();
+previewClearButton.addEventListener("click", async function () {
+    if (!(await finishMessageMode())) return;
     resetPreview();
     setStatus("プレビューを閉じました。");
 });
@@ -2043,38 +2343,39 @@ previewClearButton.addEventListener("click", function () {
 // 手書き文字キーボード
 // ------------------------------
 
-try {
-    registeredGlyphs = JSON.parse(
-        localStorage.getItem(GLYPH_STORAGE_KEY) || "{}"
-    );
-} catch (error) {
+// ログイン中のユーザー専用の手書き文字を取得（グループには依存しない）
+async function loadRegisteredGlyphs() {
+    const userId = window.currentUserId;
     registeredGlyphs = {};
-}
-
-kanaKeys.forEach(function (kana) {
-    var option = document.createElement("option");
-
-    option.value = kana;
-    option.textContent = kana;
-
-    registerKana.appendChild(option);
-});
-
-function saveRegisteredGlyphs() {
+    renderHandwritingKeyboard();
+    if (!userId) return;
     try {
-        localStorage.setItem(
-            GLYPH_STORAGE_KEY,
-            JSON.stringify(registeredGlyphs)
-        );
-
-        return true;
-
+        const client = window.supabaseClient;
+        const {data, error} = await client.from("keyboard_glyphs")
+            .select("*").eq("user_id", userId)
+            .order("created_at", {ascending: true}).order("id", {ascending: true});
+        if (error) throw error;
+        const entries = await Promise.all((data || []).map(async row => {
+            const {data: blob, error} = await client.storage.from("glyphs").download(row.image_path);
+            if (error) throw error;
+            const dataUrl = await new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = () => resolve(reader.result);
+                reader.onerror = reject;
+                reader.readAsDataURL(blob);
+            });
+            return {id: row.id, kana: row.kana, dataUrl, savedAt: Date.parse(row.created_at),
+                sourceCardId: row.source_card_id, sourceAuthorId: row.source_author_id,
+                sourceAuthorNickname: row.source_author_nickname};
+        }));
+        if (window.currentUserId !== userId) return;
+        for (const glyph of entries) {
+            (registeredGlyphs[glyph.kana] ||= []).push(glyph);
+        }
+        renderHandwritingKeyboard();
     } catch (error) {
-        setStatus(
-            "登録データを保存できませんでした。ストレージ容量を確認してください。"
-        );
-
-        return false;
+        console.error("文字読み込みエラー:", error);
+        alert("登録文字を読み込めませんでした。ページを再読み込みしてください。\n" + error.message);
     }
 }
 
@@ -2117,21 +2418,18 @@ function renderHandwritingKeyboard() {
 
                 key.appendChild(image);
 
-                key.addEventListener("click", function () {
-                    setStatus(
-                        "「" + kana + "」は登録済みです。write.htmlで利用できます。"
-                    );
-                });
-
             } else {
                 var label = document.createElement("span");
                 label.className = "key-label";
                 label.textContent = kana;
 
                 key.appendChild(label);
-                key.disabled = true;
             }
 
+            key.setAttribute("aria-label", kana + "として登録");
+            key.addEventListener("click", function () {
+                registerGlyph(kana);
+            });
             keyboardGrid.appendChild(key);
         });
     });
@@ -2139,8 +2437,8 @@ function renderHandwritingKeyboard() {
 
 
 // キーボード登録ボタン
-registerKeyboardButton.addEventListener("click", function () {
-    finishMessageMode();
+registerKeyboardButton.addEventListener("click", async function () {
+    if (!(await finishMessageMode())) return;
     if (
         previewSelectedLayerIndex < 0 ||
         !previewLayers[previewSelectedLayerIndex]
@@ -2155,6 +2453,7 @@ registerKeyboardButton.addEventListener("click", function () {
     registerTargetLayer =
         previewLayers[previewSelectedLayerIndex];
 
+    renderHandwritingKeyboard();
     registerDialog.classList.add("visible");
 });
 
@@ -2163,7 +2462,8 @@ cancelRegisterButton.addEventListener("click", function () {
     registerTargetLayer = null;
 });
 
-confirmRegisterButton.addEventListener("click", function () {
+async function registerGlyph(kana) {
+    if (glyphSaving || !registerDialog.classList.contains("visible")) return;
     if (!registerTargetLayer) {
         return;
     }
@@ -2197,6 +2497,7 @@ confirmRegisterButton.addEventListener("click", function () {
 
     if (maxX < minX || maxY < minY) {
         setStatus("登録できる線がありません。線を追加するか、範囲を選び直してください。");
+        alert("登録できる線がありません。範囲を選び直してください。");
         return;
     }
 
@@ -2217,133 +2518,183 @@ confirmRegisterButton.addEventListener("click", function () {
         0, 0, copyCanvas.width, copyCanvas.height
     );
 
-    var kana = registerKana.value;
 
-    if (!registeredGlyphs[kana]) {
-        registeredGlyphs[kana] = [];
-    }
-
-    registeredGlyphs[kana].push({
-        dataUrl: copyCanvas.toDataURL("image/png"),
-        savedAt: Date.now()
-    });
-
-    if (saveRegisteredGlyphs()) {
+    const userId = window.currentUserId;
+    const source = currentSnapshot;
+    if (!userId || !source) { setStatus("ログインしてカードを選択してください。"); return; }
+    const main = document.querySelector("main");
+    const header = document.querySelector(".site-header");
+    glyphSaving = true;
+    cancelRegisterButton.disabled = true;
+    main.inert = true;
+    header.inert = true;
+    setStatus("文字を保存中...");
+    let path;
+    let uploaded = false;
+    let committed = false;
+    try {
+        const id = crypto.randomUUID();
+        path = `${userId}/${id}.png`;
+        const dataUrl = copyCanvas.toDataURL("image/png");
+        const blob = await (await fetch(dataUrl)).blob();
+        const client = window.supabaseClient;
+        const {error: uploadError} = await client.storage.from("glyphs")
+            .upload(path, blob, {contentType: "image/png", upsert: false});
+        if (uploadError) throw uploadError;
+        uploaded = true;
+        const {error: insertError} = await client.from("keyboard_glyphs").insert({
+            id, user_id: userId, kana, image_path: path,
+            source_card_id: source.id, source_author_id: source.authorId || null,
+            source_author_nickname: source.authorNickname || null
+        });
+        if (insertError) throw insertError;
+        committed = true;
+        (registeredGlyphs[kana] ||= []).push({id, dataUrl, savedAt: Date.now(),
+            sourceCardId: source.id, sourceAuthorId: source.authorId,
+            sourceAuthorNickname: source.authorNickname});
         renderHandwritingKeyboard();
         setStatus("「" + kana + "」をキーボードに登録しました。");
+        registerDialog.classList.remove("visible");
+        registerTargetLayer = null;
+    } catch (error) {
+        if (uploaded && !committed) console.warn("未登録の画像が残っている可能性があります:", path);
+        console.error("文字登録エラー:", error);
+        setStatus("文字の登録に失敗しました。");
+        alert("文字を登録できませんでした。\n" + error.message);
+    } finally {
+        main.inert = false;
+        header.inert = false;
+        glyphSaving = false;
+        cancelRegisterButton.disabled = false;
     }
-
-    registerDialog.classList.remove("visible");
-    registerTargetLayer = null;
-});
+}
 
 
-// キーボード表示切り替え
-toggleKeyboardButton.addEventListener("click", function () {
-    finishMessageMode();
-    var visible = keyboardPanel.classList.toggle("visible");
-
-    toggleKeyboardButton.textContent =
-        visible ? "キーボードを隠す" : "キーボードを表示";
-
-    if (visible) {
-        renderHandwritingKeyboard();
-    }
-});
 
 // ------------------------------
 // メッセージの保存・復元
 // ------------------------------
 
 // 現在のカードにメッセージを保存
-function saveCurrentMessage() {
-    if (!currentSnapshot) {
-        return;
-    }
-
-    currentSnapshot.messageDataUrl =
-        messageCanvas.toDataURL("image/png");
-
+async function saveCurrentMessage() {
+    if (!currentSnapshot || !messageDirty) return true;
+    if (messageSaving) return false;
+    const snapshot = currentSnapshot;
+    const userId = window.currentUserId;
+    const path = `${snapshot.groupId}/${userId}/messages/${snapshot.id}.png`;
+    messageSaving = true;
+    const main = document.querySelector("main");
+    const header = document.querySelector(".site-header");
+    main.inert = true;
+    header.inert = true;
+    messageCanvas.style.pointerEvents = "none";
+    setStatus("コメントを保存中...");
     try {
-        localStorage.setItem(
-            SAVED_CARD_STORAGE_KEY,
-            JSON.stringify(snapshots)
-        );
-    } catch (error) {
-        setStatus("メッセージを保存できませんでした。");
+        const blob = await new Promise((resolve, reject) => {
+            messageCanvas.toBlob(b => b ? resolve(b) : reject(new Error("画像変換失敗")), "image/png");
+        });
+        const client = window.supabaseClient;
+        const {error: uploadError} = await client.storage.from("card").upload(path, blob, {upsert:true, contentType:"image/png", cacheControl:"0"});
+        if (uploadError) throw uploadError;
+        const {error} = await client.from("card_messages").upsert({
+            card_id:snapshot.id, author_id:userId,
+            author_nickname:window.currentUserNickname || "ユーザー",
+            image_path:path, updated_at:new Date().toISOString()
+        }, {onConflict:"card_id,author_id"});
+        if (error) throw error;
+        messageDirty = false;
+        setStatus("コメントを保存しました。");
+        return true;
+    } catch(error) {
+        console.error("コメント保存エラー:",error);
+        alert("コメントを保存できませんでした。再度お試しください。\n" + error.message);
+        setStatus("保存に失敗しました。書き込みは画面に残っています。");
+        return false;
+    } finally {
+        messageSaving = false;
+        main.inert = false;
+        header.inert = false;
     }
 }
 
-
-// 選択したカードのメッセージを復元
-function restoreMessage(snapshot) {
-    messageCtx.clearRect(
-        0,
-        0,
-        messageCanvas.width,
-        messageCanvas.height
-    );
-
-    messageHasContent = false;
-
-    if (!snapshot.messageDataUrl) {
-        return;
-    }
-
-    var image = new Image();
-
-    image.onload = function () {
-        // 読み込み中に別のカードへ切り替わっていたら描画しない
-        if (currentSnapshot !== snapshot) {
-            return;
+async function restoreMessage(snapshot) {
+    const version = ++messageLoadVersion;
+    messageReady = false;
+    toggleMessageButton.disabled = true;
+    messageCtx.clearRect(0,0,1100,700);
+    otherMessageCtx.clearRect(0,0,1100,700);
+    messageDirty = false;
+    try {
+        const client = window.supabaseClient;
+        const userId = window.currentUserId;
+        let readIds = [];
+        if (snapshot.authorId === userId) {
+            const {data: pending, error: pendingError} = await client.from("notifications")
+                .select("id").eq("recipient_id", userId).eq("group_id", snapshot.groupId)
+                .eq("card_id", snapshot.id).eq("type", "new_message").eq("is_read", false);
+            if (pendingError) console.error("コメント通知取得エラー:", pendingError);
+            else readIds = (pending || []).map(row => row.id);
         }
-
-        messageCtx.clearRect(
-            0,
-            0,
-            messageCanvas.width,
-            messageCanvas.height
-        );
-
-        messageCtx.drawImage(
-            image,
-            0,
-            0,
-            messageCanvas.width,
-            messageCanvas.height
-        );
-
-        messageHasContent = true;
-    };
-
-    image.src = snapshot.messageDataUrl;
-}
-
-
-// メッセージ入力を終了して保存
-function finishMessageMode() {
-    if (messageMode) {
-        messageMode = false;
-        messageDrawing = false;
-
-        messageCanvas.style.pointerEvents = "none";
-
-        toggleMessageButton.textContent = "メッセージを書く";
-
-        saveCurrentMessage();
+        const {data,error} = await client.from("card_messages").select("author_id,image_path").eq("card_id",snapshot.id).order("created_at");
+        if (error) throw error;
+        const images = await Promise.all((data || []).map(async row => {
+            const {data:blob,error} = await client.storage.from("card").download(row.image_path);
+            if (error) throw error;
+            const url = URL.createObjectURL(blob);
+            try {
+                const img = new Image();
+                await new Promise((resolve,reject) => { img.onload=resolve; img.onerror=reject; img.src=url; });
+                return {img, own:row.author_id === window.currentUserId};
+            } finally { URL.revokeObjectURL(url); }
+        }));
+        if (version !== messageLoadVersion || currentSnapshot !== snapshot) return;
+        images.forEach(({img,own}) => (own ? messageCtx : otherMessageCtx).drawImage(img,0,0,1100,700));
+        messageReady = true;
+        toggleMessageButton.disabled = false;
+        try {
+            for (let i = 0; i < readIds.length; i += 100) {
+                if (version !== messageLoadVersion || currentSnapshot !== snapshot || userId !== window.currentUserId) break;
+                const {error: readError} = await client.from("notifications")
+                    .update({is_read: true}).eq("recipient_id", userId)
+                    .eq("type", "new_message").in("id", readIds.slice(i, i + 100));
+                if (readError) throw readError;
+            }
+        } catch (readError) {
+            console.error("コメント通知既読エラー:", readError);
+        }
+        if (window.updateNewCardBadge) window.updateNewCardBadge();
+    } catch(error) {
+        if (version !== messageLoadVersion) return;
+        console.error("メッセージ読み込みエラー:",error);
+        setStatus("書き込みを読み込めませんでした。カードを選び直してください。");
     }
-
-    setPreviewActiveButton(null);
 }
 
+async function finishMessageMode() {
+    if (messageSaving) return false;
+    if (messageMode || messageDirty) {
+        stopMessageStroke();
+        if (!(await saveCurrentMessage())) {
+            messageCanvas.style.pointerEvents = messageMode && messageVisible ? "auto" : "none";
+            return false;
+        }
+        messageMode = false;
+        messageCanvas.style.pointerEvents = "none";
+        toggleMessageButton.textContent = "コメントを書く";
+    }
+    messageLineTools.hidden = true;
+    setMessageTool("pen");
+    setPreviewActiveButton(null);
+    return true;
+}
 
 // ------------------------------
-// メッセージ機能
+// コメント機能
 // ------------------------------
 
-// メッセージを書くモードの切り替え
-// メッセージを書くモードの切り替え
-toggleMessageButton.addEventListener("click", function () {
+// コメントを書くモードの切り替え
+// コメントを書くモードの切り替え
+toggleMessageButton.addEventListener("click", async function () {
     if (!previewImage) {
         setStatus("先に保存カードを選んでください。");
         return;
@@ -2351,14 +2702,22 @@ toggleMessageButton.addEventListener("click", function () {
 
     if (messageMode) {
         // 入力終了・自動保存
-        finishMessageMode();
+        if (!(await finishMessageMode())) return;
 
-        setStatus("メッセージを保存しました。");
         return;
     }
 
+    if (!messageReady || messageSaving) return;
+    messageVisible = true;
+    otherMessageCanvas.style.display = "block";
+    toggleMessageVisibilityButton.textContent = "コメントを非表示";
     // メッセージ入力を開始
     messageMode = true;
+    previewLineTools.style.display = "none";
+    registerKeyboardButton.hidden = true;
+    previewMode = "idle";
+    messageLineTools.hidden = false;
+    setMessageTool("pen");
     setPreviewActiveButton(toggleMessageButton);
 
     messageCanvas.style.display =
@@ -2371,16 +2730,17 @@ toggleMessageButton.addEventListener("click", function () {
     previewSelectionCanvas.style.pointerEvents = "none";
 
     toggleMessageButton.textContent =
-        "メッセージを書くのを終了";
+        "コメントを書くのを終了";
 
-    setStatus("メッセージを書けます。");
+    setStatus("コメントを書けます。");
 });
 
 
-// メッセージの表示・非表示
-toggleMessageVisibilityButton.addEventListener("click", function () {
-    finishMessageMode();
+// コメントの表示・非表示
+toggleMessageVisibilityButton.addEventListener("click", async function () {
+    if (!(await finishMessageMode())) return;
     messageVisible = !messageVisible;
+    otherMessageCanvas.style.display = messageVisible ? "block" : "none";
 
     messageCanvas.style.display =
         messageVisible ? "block" : "none";
@@ -2390,115 +2750,76 @@ toggleMessageVisibilityButton.addEventListener("click", function () {
 
     toggleMessageVisibilityButton.textContent =
         messageVisible
-            ? "メッセージを非表示"
-            : "メッセージを表示";
+            ? "コメントを非表示"
+            : "コメントを表示";
 });
 
 
-// メッセージの描画開始
-messageCanvas.addEventListener("pointerdown", function (event) {
-    if (!messageMode || !messageVisible) {
-        return;
-    }
-
-    event.preventDefault();
-
-    messageDrawing = true;
-
-    messageCanvas.setPointerCapture(event.pointerId);
-
-    var point = getCanvasPoint(event, messageCanvas);
-
-    messageCtx.beginPath();
-    messageCtx.moveTo(point.x, point.y);
-
-    messageCtx.lineWidth = 3;
+// 自分のコメントレイヤーだけに描画・消去する
+function paintMessageStroke(from, to) {
+    messageCtx.save();
+    messageCtx.globalCompositeOperation = messageTool === "eraser" ? "destination-out" : "source-over";
+    messageCtx.lineWidth = messageTool === "eraser" ? 20 : 4;
     messageCtx.lineCap = "round";
     messageCtx.lineJoin = "round";
-    messageCtx.strokeStyle = "#222";
-});
-
-
-// メッセージの描画中
-messageCanvas.addEventListener("pointermove", function (event) {
-    if (!messageDrawing) {
-        return;
+    messageCtx.strokeStyle = "#949593";
+    messageCtx.fillStyle = "#949593";
+    messageCtx.beginPath();
+    if (from.x === to.x && from.y === to.y) {
+        messageCtx.arc(to.x, to.y, messageCtx.lineWidth / 2, 0, Math.PI * 2);
+        messageCtx.fill();
+    } else {
+        messageCtx.moveTo(from.x, from.y);
+        messageCtx.lineTo(to.x, to.y);
+        messageCtx.stroke();
     }
-
-    event.preventDefault();
-
-    var point = getCanvasPoint(event, messageCanvas);
-
-    messageCtx.lineTo(point.x, point.y);
-    messageCtx.stroke();
-
+    messageCtx.restore();
     messageHasContent = true;
-});
-
-
-// 描画終了
-function finishMessageDrawing(event) {
-    if (!messageDrawing) {
-        return;
-    }
-
-    messageDrawing = false;
-
-    if (messageCanvas.hasPointerCapture(event.pointerId)) {
-        messageCanvas.releasePointerCapture(event.pointerId);
-    }
+    messageDirty = true;
 }
 
+messageCanvas.addEventListener("pointerdown", function (event) {
+    if (!messageMode || !messageVisible || messageSaving || messageDrawing || event.button !== 0) return;
+    event.preventDefault();
+    messageCanvas.setPointerCapture(event.pointerId);
+    messagePointerId = event.pointerId;
+    messageDrawing = true;
+    messageLastPoint = getCanvasPoint(event, messageCanvas);
+    paintMessageStroke(messageLastPoint, messageLastPoint);
+});
+
+messageCanvas.addEventListener("pointermove", function (event) {
+    if (!messageDrawing || event.pointerId !== messagePointerId || !messageMode || messageSaving) return;
+    event.preventDefault();
+    var point = getCanvasPoint(event, messageCanvas);
+    paintMessageStroke(messageLastPoint, point);
+    messageLastPoint = point;
+});
+
+function finishMessageDrawing(event) {
+    if (event.pointerId === messagePointerId) stopMessageStroke();
+}
 messageCanvas.addEventListener("pointerup", finishMessageDrawing);
 messageCanvas.addEventListener("pointercancel", finishMessageDrawing);
+messageCanvas.addEventListener("lostpointercapture", finishMessageDrawing);
 
 // ------------------------------
 // すべてのデータをリセット
 // ------------------------------
 
-var resetAllButton = document.getElementById("resetAllButton");
-
-resetAllButton.addEventListener("click", function () {
-
-    var confirmed = confirm(
-        "保存したカードと登録した手書き文字をすべて削除します。\nこの操作は取り消せません。よろしいですか？"
-    );
-
-    if (!confirmed) {
-        return;
-    }
-
-    // 保存カードを削除
-    localStorage.removeItem(SAVED_CARD_STORAGE_KEY);
-
-    // 登録した手書き文字を削除
-    localStorage.removeItem(GLYPH_STORAGE_KEY);
-
-    // JavaScript側のデータも初期化
-    snapshots = [];
-    registeredGlyphs = {};
-
-    // 画面を更新
-    resetPreview();
-    renderSnapshotList();
-    renderHandwritingKeyboard();
-
-    // キーボードを閉じる
-    keyboardPanel.classList.remove("visible");
-    toggleKeyboardButton.textContent = "キーボードを表示";
-
-    setStatus("保存したカードと登録した手書き文字をすべてリセットしました。");
-
-    alert("すべてのデータをリセットしました！");
-});
+// 旧ローカルデータのリセット処理は廃止
 
 // ------------------------------
 // 初期化
 // ------------------------------
 
+localStorage.removeItem(SAVED_CARD_STORAGE_KEY);
 renderSnapshotList();
 resetPreview();
 renderHandwritingKeyboard();
+window.addEventListener("beforeunload", function(event) {
+    if (messageDirty || messageSaving) { event.preventDefault(); event.returnValue = ""; }
+});
 
 </script>
 
@@ -2590,6 +2911,107 @@ renderHandwritingKeyboard();
         closeMenu();
     }
 
+        // 使い方ポップアップ
+    function showTutorial() {
+        const dialog = document.getElementById("tutorialDialog");
+
+        if (!dialog.open) {
+            dialog.showModal();
+        }
+
+        dialog.querySelector(".tutorial-body").scrollTop = 0;
+    }
+
+    function initializeTutorial() {
+        const dialog = document.getElementById("tutorialDialog");
+        const showButton = document.getElementById("showTutorialButton");
+        const closeButton = document.getElementById("closeTutorialButton");
+
+        const tutorialKey =
+            "tutorialSeen_" + window.currentUserId;
+
+        // メニューから再表示
+        showButton.addEventListener("click", function () {
+            closeMenu();
+            showTutorial();
+        });
+
+        // 閉じるボタン
+        closeButton.addEventListener("click", function () {
+            dialog.close();
+        });
+
+        // 閉じたら確認済みとして記録
+        dialog.addEventListener("close", function () {
+            localStorage.setItem(tutorialKey, "true");
+        });
+
+        // 初回ログイン時のみ自動表示
+        if (localStorage.getItem(tutorialKey) !== "true") {
+            showTutorial();
+        }
+    }
+
+        // 選択中のグループの招待コードを再確認
+    const showInviteCodeButton = document.getElementById("showInviteCodeButton");
+
+    showInviteCodeButton.addEventListener("click", async function () {
+        closeMenu();
+
+        const groupId = window.currentGroupId;
+
+        if (!groupId) {
+            showFeatureNotice("グループを作成するか、グループに参加してください。");
+            return;
+        }
+
+        showInviteCodeButton.disabled = true;
+
+        try {
+            const { data, error } = await supabaseClient.from("groups")
+                .select("name, invite_code")
+                .eq("id", groupId)
+                .single();
+
+            if (error) throw error;
+
+            if (groupId !== window.currentGroupId) return;
+
+            if (!data.invite_code) {
+                throw new Error("招待コードがありません。");
+            }
+
+            showGroupNotice(data.name + "の招待コード", `
+                <p>このコードを共有すると、他の人をグループに招待できます。</p>
+                <div class="group-notice-code"></div>
+                <div class="group-notice-actions">
+                    <button type="button" id="copyInviteCode">コピー</button>
+                </div>
+                <p id="inviteCopyStatus" role="status"></p>
+            `);
+
+            const code = String(data.invite_code);
+
+            groupNoticeBody.querySelector(".group-notice-code").textContent = code;
+
+            groupNoticeBody.querySelector("#copyInviteCode").addEventListener("click", async function () {
+                const feedback = groupNoticeBody.querySelector("#inviteCopyStatus");
+
+                try {
+                    await navigator.clipboard.writeText(code);
+                    feedback.textContent = "コピーしました！";
+                } catch (error) {
+                    feedback.textContent = "自動コピーできませんでした。コードを選択してコピーしてください。";
+                }
+            });
+
+        } catch (error) {
+            console.error("招待コード取得エラー:", error);
+            showFeatureNotice("招待コードを取得できませんでした。もう一度お試しください。");
+        } finally {
+            showInviteCodeButton.disabled = false;
+        }
+    });
 
     // ==============================
     // ログインユーザーの確認
@@ -2790,6 +3212,7 @@ renderHandwritingKeyboard();
     // ==============================
 
     logoutButton.addEventListener("click", async function () {
+        if (!(await finishMessageMode())) return;
 
         logoutButton.disabled = true;
         logoutButton.textContent = "ログアウト中...";
@@ -2841,7 +3264,8 @@ renderHandwritingKeyboard();
     }
 
     // グループを切り替える
-    function selectGroup(groupId) {
+    async function selectGroup(groupId) {
+        if (!(await finishMessageMode())) return;
 
         const group = myGroups.find(
             item => item.id === groupId
@@ -2871,6 +3295,7 @@ renderHandwritingKeyboard();
 
     // グループ一覧を表示する
     function renderGroupList() {
+        updateNewCardBadge();
 
         accountGroupList.replaceChildren();
 
@@ -2958,11 +3383,11 @@ renderHandwritingKeyboard();
 
             if (savedGroup) {
 
-                selectGroup(savedGroup.id);
+                await selectGroup(savedGroup.id);
 
             } else if (myGroups.length > 0) {
 
-                selectGroup(myGroups[0].id);
+                await selectGroup(myGroups[0].id);
 
             } else {
 
@@ -2994,9 +3419,131 @@ renderHandwritingKeyboard();
             empty.textContent = "グループを取得できませんでした";
 
             accountGroupList.replaceChildren(empty);
+            updateNewCardBadge();
 
         }
     }
+    // 新着カードの通知件数を取得
+    let notificationLoadVersion = 0;
+    async function updateNewCardBadge() {
+        const version = ++notificationLoadVersion;
+        const badge = document.getElementById("newCardBadge");
+        const userId = window.currentUserId;
+        const groupId = window.currentGroupId;
+        badge.hidden = true;
+        const commentDot = document.getElementById("newCommentDot");
+        commentDot.hidden = true;
+        if (!userId || !groupId) return;
+        try {
+            const { count, error } = await supabaseClient
+                .from("notifications")
+                .select("id", { count: "exact", head: true })
+                .eq("recipient_id", userId)
+                .eq("group_id", groupId)
+                .eq("type", "new_card")
+                .eq("is_read", false);
+            if (error) throw error;
+            if (version !== notificationLoadVersion ||
+                groupId !== window.currentGroupId ||
+                userId !== window.currentUserId) return;
+            badge.textContent = count > 99 ? "99+" : String(count || 0);
+            badge.hidden = !count;
+            const { data: comments, error: commentError } = await supabaseClient
+                .from("notifications")
+                .select("card_id")
+                .eq("recipient_id", userId)
+                .eq("group_id", groupId)
+                .eq("type", "new_message")
+                .eq("is_read", false);
+            if (commentError) throw commentError;
+            if (version !== notificationLoadVersion || groupId !== window.currentGroupId || userId !== window.currentUserId) return;
+            commentDot.hidden = !comments.length;
+            unreadCommentCards = new Set(comments.map(row => row.card_id));
+            refreshCommentDots();
+
+        } catch (error) {
+            console.error("新着件数取得エラー:", error);
+        }
+    }
+    window.updateNewCardBadge = updateNewCardBadge;
+    window.addEventListener("pageshow", function (event) {
+        if (event.persisted) updateNewCardBadge();
+    });
+
+    // 未読の文字登録通知（グループを問わず取得）
+    function initializeGlyphNotice() {
+        const dialog = document.getElementById("glyphNoticeDialog");
+        const tutorial = document.getElementById("tutorialDialog");
+        const button = document.getElementById("closeGlyphNoticeButton");
+        const status = document.getElementById("glyphNoticeStatus");
+        let pendingIds = [];
+        let loading = false;
+        const userId = window.currentUserId;
+
+        function showPendingNotice() {
+            if (pendingIds.length && !tutorial.open && !dialog.open &&
+                window.currentUserId === userId) {
+                status.hidden = true;
+                dialog.showModal();
+            }
+        }
+
+        async function checkGlyphNotice() {
+            if (loading || dialog.open || window.currentUserId !== userId) return;
+            loading = true;
+            try {
+                const { data, error } = await supabaseClient
+                    .from("notifications")
+                    .select("id")
+                    .eq("recipient_id", userId)
+                    .eq("type", "glyph_registered")
+                    .eq("is_read", false)
+                    .order("created_at", { ascending: true })
+                    .limit(1000);
+                if (error) throw error;
+                pendingIds = (data || []).map(row => row.id);
+                showPendingNotice();
+            } catch (error) {
+                console.error("文字登録通知取得エラー:", error);
+            } finally {
+                loading = false;
+            }
+        }
+
+        tutorial.addEventListener("close", showPendingNotice);
+        dialog.addEventListener("cancel", event => event.preventDefault());
+        button.addEventListener("click", async function () {
+            if (button.disabled) return;
+            button.disabled = true;
+            status.hidden = true;
+            try {
+                // 表示対象の通知だけ既読にする。新しく届いた通知は残す。
+                for (let i = 0; i < pendingIds.length; i += 100) {
+                    const { error } = await supabaseClient
+                        .from("notifications")
+                        .update({ is_read: true })
+                        .eq("recipient_id", userId)
+                        .eq("type", "glyph_registered")
+                        .eq("is_read", false)
+                        .in("id", pendingIds.slice(i, i + 100));
+                    if (error) throw error;
+                }
+                pendingIds = [];
+                dialog.close();
+            } catch (error) {
+                console.error("文字登録通知既読エラー:", error);
+                status.textContent = "既読にできませんでした。もう一度お試しください。";
+                status.hidden = false;
+            } finally {
+                button.disabled = false;
+            }
+        });
+        window.addEventListener("pageshow", function (event) {
+            if (event.persisted) checkGlyphNotice();
+        });
+        checkGlyphNotice();
+    }
+
     async function initializeAuth() {
 
         try {
@@ -3029,8 +3576,11 @@ renderHandwritingKeyboard();
             renderSnapshotList();
 
             console.log("ログインユーザーID:", user.id);
+            await loadRegisteredGlyphs();
             await loadMyGroups();
+            initializeTutorial();
             document.body.classList.remove("auth-pending");
+            initializeGlyphNotice();
 
         } catch (error) {
 
@@ -3049,6 +3599,113 @@ renderHandwritingKeyboard();
 })();
 </script>
 
+<!-- 使い方ポップアップ -->
+<dialog id="tutorialDialog" aria-labelledby="tutorialTitle">
+    <div class="tutorial-container">
+
+        <div class="tutorial-header">
+            <h2 id="tutorialTitle">サイトの使い方</h2>
+        </div>
+
+        <div class="tutorial-body">
+
+            <p>
+                手書きのメッセージや文字を交換してみましょう。
+            </p>
+
+            <section class="tutorial-step">
+                <h3>1. グループに参加する</h3>
+                <p>
+                    サイトタイトルを押すとメニューが表示されます。
+                    グループを作成するか、共有された招待コードを入力して
+                    グループに参加しましょう。
+                </p>
+                <img src="images/tutorial/group.png"
+                     alt="グループへの参加方法">
+            </section>
+
+            <section class="tutorial-step">
+                <h3>2. メッセージを書く</h3>
+                <p>
+                    自由に文字やイラストを書いてみましょう。
+                    キーボードに登録できる文字はひらがなのみなので、
+                    メッセージはなるべくひらがなで書いてみましょう。
+                    書き終わったら「カードを保存」を押します。
+                </p>
+                <img src="images/tutorial/write.png"
+                     alt="メッセージカードの作成方法">
+            </section>
+
+            <section class="tutorial-step">
+                <h3>3. みんなのメッセージを見る</h3>
+                <p>
+                    「みんなのメッセージ」では、
+                    同じグループの人が書いたカードを見ることができます。
+                    気になるカードを選択してみましょう。
+                </p>
+                <img src="images/tutorial/cards.png"
+                     alt="みんなのメッセージの閲覧方法">
+            </section>
+
+            <section class="tutorial-step">
+                <h3>4. 感じたことを伝える</h3>
+                <p>
+                    カードの内容や、書かれている文字の形、
+                    書き方、雰囲気などについて感じたことを、
+                    手書きで伝えてみましょう。
+                </p>
+                <img src="images/tutorial/message.png"
+                     alt="手書きで感想を伝える方法">
+            </section>
+
+            <section class="tutorial-step">
+                <h3>5. 気になる文字を集める</h3>
+                <p>
+                    カードの中から気になった文字を範囲選択し、
+                    自分専用のキーボードに登録しましょう。
+                </p>
+                <img src="images/tutorial/register_1.png"
+                     alt="文字の切り出しと登録方法">
+                <img src="images/tutorial/register_2.png"
+                     alt="文字の切り出しと登録方法2">
+            </section>
+
+            <section class="tutorial-step">
+                <h3>6. 集めた文字を使う</h3>
+                <p>
+                    キーボードに登録した文字と自分の手書き文字を
+                    自由に組み合わせて、
+                    新しいメッセージカードを作ってみましょう。
+                </p>
+                <img src="images/tutorial/keyboard_1.png"
+                     alt="登録した文字の使用方法">
+                <img src="images/tutorial/keyboard_2.png"
+                     alt="登録した文字の使用方法2">
+            </section>
+
+        </div>
+
+        <div class="tutorial-footer">
+            <p>
+                使い方はサイトタイトルのメニューから
+                いつでも確認できます。
+            </p>
+            <button type="button" id="closeTutorialButton">
+                閉じる
+            </button>
+        </div>
+
+    </div>
+</dialog>
+
+
+<!-- 文字登録通知ポップアップ -->
+<dialog id="glyphNoticeDialog" aria-labelledby="glyphNoticeTitle">
+    <h2 id="glyphNoticeTitle">あなたの文字が登録されました！</h2>
+    <p>あなたのカードに書かれた文字が、他のユーザーのキーボードに登録されました。</p>
+    <p id="glyphNoticeStatus" role="status" hidden></p>
+    <button type="button" id="closeGlyphNoticeButton">閉じる</button>
+</dialog>
 
 </body>
 
